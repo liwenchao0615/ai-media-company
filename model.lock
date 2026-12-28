@@ -1,0 +1,2 @@
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.2/llama_cpp_python-0.3.2-cp312-cp312-win_amd64.whl --hash=sha256:e9fdff5233c395e9be0bec3ff14ee98e508c0b7cd106abea3cdbb327cb830943
+diskcache==5.6.4 --hash=sha256:b7e1a5b62f7a3846abce2e809251c681af45e53f6b1f2ef30d354026cdafb622

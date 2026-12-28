@@ -1,0 +1,44 @@
+{
+  "title": "篮球命中率相同，得分为什么不同？",
+  "category": "体育",
+  "label": "假设算例 · 不计罚球",
+  "source": "https://official.nba.com/rule-no-5-scoring-and-timing/",
+  "references": [
+    "https://official.nba.com/rule-no-5-scoring-and-timing/",
+    "https://www.nba.com/news/inside-the-game-stat-glossary"
+  ],
+  "evidence": "NBA 统计词汇表把普通投篮命中率定义为命中数除以出手数。NBA 规则第五条第一节说明合法命中的两分球计 2 分，三分球计 3 分。两组均为假设，不计罚球。甲、乙均为 5 ÷ 10 = 50%，甲得 5 × 2 = 10 分，乙得 5 × 3 = 15 分，差 5 分。",
+  "rights": "口播与假设数据为本项目原创。篮球、投篮区域和记分图形由程序绘制，未使用转播、球员肖像、球队标志或音乐。中文旁白在本机合成。",
+  "scenes": [
+    {
+      "headline": "都投进了一半",
+      "highlight": "怎么还差 5 分？",
+      "text": "两个人都是十投五中，得分怎么会差五分？",
+      "visual": "fg_intro"
+    },
+    {
+      "headline": "先算投篮命中率",
+      "highlight": "命中数 ÷ 出手数",
+      "text": "我们先不算罚球。五除以十，投篮命中率都是百分之五十。",
+      "visual": "fg_rate"
+    },
+    {
+      "headline": "假设甲进了 5 球",
+      "highlight": "全是两分球",
+      "text": "假设甲投进的五个球，全是两分球，一共拿到十分。",
+      "visual": "fg_two"
+    },
+    {
+      "headline": "假设乙也进 5 球",
+      "highlight": "全是三分球",
+      "text": "乙投进的五个球，全是三分球，就拿到了十五分。",
+      "visual": "fg_three"
+    },
+    {
+      "headline": "相同的命中率",
+      "highlight": "每球差 1 分",
+      "text": "每球多一分，五球就多五分。下次记得看看，进了几个三分球。",
+      "visual": "fg_compare"
+    }
+  ]
+}

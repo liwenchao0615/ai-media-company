@@ -1,0 +1,71 @@
+[
+  {
+    "category": "娱乐",
+    "name": "镜头之外",
+    "voice": "用一个细节拆解镜头和故事。先查原始预告，再谈个人解读，不传绯闻。",
+    "audience": "电影与剧集爱好者",
+    "schedule": "19:30",
+    "feeds": [
+      "UCWOA1ZGywLbqmigxE4Qlvuw",
+      "UCQphRgAhj5UxktrQNP3WF5g"
+    ],
+    "query": "(movie OR trailer) -is:retweet",
+    "budget": 6,
+    "targets": [
+      "YouTube",
+      "TikTok",
+      "X"
+    ],
+    "timezone": "Asia/Shanghai",
+    "policy": "只从原始预告、公开主创访谈提取制作知识",
+    "visual": "分屏与剪辑示意",
+    "narrator": "zh-CN",
+    "tags": "影视观察"
+  },
+  {
+    "category": "体育",
+    "name": "最后一攻",
+    "voice": "从一次攻防切入，解释一个判断。比分和人名查联盟官方记录。",
+    "audience": "想看懂战术的球迷",
+    "schedule": "12:30",
+    "feeds": [
+      "UCWJ2lWNubArHWmf3FIHbfcQ",
+      "UCiWLfSweyRNmLpgEHekhoAg"
+    ],
+    "query": "(NBA OR basketball) -is:retweet",
+    "budget": 6,
+    "targets": [
+      "YouTube",
+      "TikTok",
+      "X"
+    ],
+    "timezone": "Asia/Shanghai",
+    "policy": "从联盟官方赛况提炼规则，用假设算例解释",
+    "visual": "比分与球场图形",
+    "narrator": "zh-CN",
+    "tags": "篮球科普"
+  },
+  {
+    "category": "科技",
+    "name": "算点科技",
+    "voice": "用对照、数字和可复现实验解释技术，区分参数、实测和假设。",
+    "audience": "创作者和数码爱好者",
+    "schedule": "08:30",
+    "feeds": [
+      "UCXuqSBlHAE6Xw-yeJA0Tunw",
+      "UCBJycsmduvYEL83R_U4JriQ"
+    ],
+    "query": "(AI OR robotics) -is:retweet",
+    "budget": 8,
+    "targets": [
+      "YouTube",
+      "TikTok",
+      "X"
+    ],
+    "timezone": "Asia/Shanghai",
+    "policy": "以第一方产品说明配合可复现实验",
+    "visual": "数字与设备拆解",
+    "narrator": "zh-CN",
+    "tags": "科技解读"
+  }
+]

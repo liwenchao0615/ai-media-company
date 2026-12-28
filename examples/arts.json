@@ -1,0 +1,44 @@
+{
+  "title": "电影为何能让耳朵先转场？J-cut 与 L-cut",
+  "category": "娱乐",
+  "label": "剪辑课堂 · 声画示意",
+  "source": "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html",
+  "references": [
+    "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html",
+    "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film"
+  ],
+  "evidence": "Adobe 对分离剪辑的说明指出，J-cut 让下一场的声音提前进入，L-cut 把上一场的声音延续到下一镜。两种手法都让声音和画面在不同时刻切换。房间、海边与旁白为原创假想例子，未引用特定电影。",
+  "rights": "原创脚本及程序绘制的房间、海岸、声波和剪辑时间轴。声音为本机合成的中文旁白，海浪声用动画示意。未包含电影片段、原声、采样或配乐。",
+  "scenes": [
+    {
+      "headline": "银幕上还在家",
+      "highlight": "耳朵先到海边？",
+      "text": "想象一下，画面还在卧室，你却先听见了海浪声。",
+      "visual": "cut_room"
+    },
+    {
+      "headline": "下一场的声音",
+      "highlight": "提前进来",
+      "text": "过了一会儿，画面才切到海边。这叫 J 型剪辑。",
+      "visual": "cut_j"
+    },
+    {
+      "headline": "把顺序反过来",
+      "highlight": "先切换画面",
+      "text": "反过来，画面已经切到海边，卧室里的说话声还没停。",
+      "visual": "cut_coast"
+    },
+    {
+      "headline": "上一场的声音",
+      "highlight": "继续留着",
+      "text": "让上一场的声音，多留一会儿，这叫 L 型剪辑。",
+      "visual": "cut_l"
+    },
+    {
+      "headline": "下次看电影",
+      "highlight": "听听谁先换场",
+      "text": "记住，先听见下一场是 J，先看见下一场是 L。",
+      "visual": "cut_pair"
+    }
+  ]
+}

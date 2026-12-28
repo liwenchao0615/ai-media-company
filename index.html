@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>一人片场 · 创作工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#panel">跳到工作区</a>
+  <aside id="side">
+    <a class="brand" href="#home" aria-label="一人片场 总览">
+      <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#484ce2"/><path d="M9 14 29 8v5L9 19z" fill="#adcdff"/><path d="M9 21 30 15v12a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="#fff"/><path d="M17 21v7l6-3.5z" fill="#484ce2"/></svg>
+      <span>一人片场<small>MEDIA STUDIO</small></span>
+    </a>
+    <nav id="nav" aria-label="主导航"></nav>
+    <div class="rail" id="rail"></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="top-title"><h1 id="title">总览</h1><span id="date"></span></div>
+      <div class="actions" id="tools"></div>
+    </header>
+    <div id="run" aria-live="polite"></div>
+    <div id="panel" tabindex="-1"><div class="empty">正在连接本机服务…</div></div>
+    <noscript>请开启浏览器脚本功能，并通过本地服务打开工作台。</noscript>
+  </main>
+  <dialog id="pop" aria-labelledby="pop-title"><div id="dialog-content"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

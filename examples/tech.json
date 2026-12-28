@@ -1,0 +1,44 @@
+{
+  "title": "手机拍视频，30 帧与 60 帧怎么选？",
+  "category": "科技",
+  "label": "手机拍摄",
+  "source": "https://www.adobe.com/creativecloud/video/discover/frame-rate.html",
+  "references": [
+    "https://www.adobe.com/creativecloud/video/discover/frame-rate.html",
+    "https://support.apple.com/zh-cn/guide/iphone/iphc1827d32f/ios"
+  ],
+  "evidence": "Adobe 解释帧率是每秒的画面数，较高帧率有助于呈现快速动作。Apple 说明部分机型开启自动帧率后可能在弱光下降帧。按固定每秒 60 帧拍 1 秒，保留全部 60 帧并逐帧按每秒 30 帧播放，时长为 60 ÷ 30 = 2 秒。口播先试 30 帧属于拍摄建议。",
+  "rights": "脚本与手机、麦克风、篮球和时间轴图形均为本项目原创。仅引用公开资料核对知识点，不使用网页截图、品牌界面、第三方影像或音乐。配音由本机简体中文语音合成。",
+  "scenes": [
+    {
+      "headline": "手机拍视频",
+      "highlight": "30 帧还是 60 帧？",
+      "text": "拿手机拍视频，选三十帧，还是六十帧？",
+      "visual": "fps_camera"
+    },
+    {
+      "headline": "先看一秒钟",
+      "highlight": "拍下多少张画面",
+      "text": "同样一秒，六十帧记录的画面数量，是三十帧的两倍。",
+      "visual": "fps_samples"
+    },
+    {
+      "headline": "坐着录口播",
+      "highlight": "先试 30 帧",
+      "text": "坐着录口播，动作不多，我会先试三十帧。",
+      "visual": "fps_speech"
+    },
+    {
+      "headline": "想慢放投篮动作",
+      "highlight": "试试 60 帧",
+      "text": "想把投篮动作放慢看？光线好的时候，可以试试六十帧。",
+      "visual": "fps_motion"
+    },
+    {
+      "headline": "保留全部 60 帧",
+      "highlight": "1 秒变 2 秒",
+      "text": "把拍到的六十张画面，每秒播三十张，一秒就能放两秒。",
+      "visual": "fps_slow"
+    }
+  ]
+}

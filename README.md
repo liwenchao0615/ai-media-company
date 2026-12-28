@@ -1,6 +1,8 @@
 # 一人片场 · AI Media Company
 
-[**下载 Windows 版 ZIP**](https://github.com/liwenchao0615/ai-media-company/archive/refs/heads/main.zip) · [English](README.en.md) · [Skill 指令](SKILL.md) · [运营手册](docs/OPERATIONS.md) · [MIT](LICENSE)
+[**下载 Windows 版 v2.0.0 ZIP**](https://github.com/liwenchao0615/ai-media-company/releases/download/v2.0.0/ai-media-company-2.0.0.zip) · [发布说明与校验值](https://github.com/liwenchao0615/ai-media-company/releases/tag/v2.0.0) · [English](README.en.md) · [Skill 指令](SKILL.md) · [运营手册](docs/OPERATIONS.md) · [MIT](LICENSE)
+
+[![Windows 自动测试](https://github.com/liwenchao0615/ai-media-company/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/liwenchao0615/ai-media-company/actions/workflows/test.yml)
 
 **一个人怎么同时做科技、体育和娱乐三个短视频栏目？** 先用同一张工作台挑选题、改分镜。确认事实和素材后，程序在本机生成中文配音、动画、字幕、封面和竖屏视频。你可以在 Codex 里调用这个 Skill，也能只用浏览器。
 
@@ -24,7 +26,7 @@
 
 ### 2. 下载并选择安装方式
 
-[下载 ZIP](https://github.com/liwenchao0615/ai-media-company/archive/refs/heads/main.zip)，右键选择 **全部解压**。在解压后的文件夹找到 `SKILL.md` 和几个 `.cmd` 文件。请使用本机可写的短路径，例如 `D:\studio`。
+[下载 ZIP](https://github.com/liwenchao0615/ai-media-company/releases/download/v2.0.0/ai-media-company-2.0.0.zip)，右键选择 **全部解压**。在解压后的文件夹找到 `SKILL.md` 和几个 `.cmd` 文件。请使用本机可写的短路径，例如 `D:\studio`。
 
 **选择一种安装方式**，避免同时打开两个工作室。
 

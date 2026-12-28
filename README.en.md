@@ -1,6 +1,6 @@
 # AI Media Company
 
-[Download ZIP for Windows](https://github.com/liwenchao0615/ai-media-company/archive/refs/heads/main.zip) · [中文使用说明](README.md) · [Agent Skill](SKILL.md)
+[Download v2.0.0 ZIP for Windows](https://github.com/liwenchao0615/ai-media-company/releases/download/v2.0.0/ai-media-company-2.0.0.zip) · [Release notes and SHA-256](https://github.com/liwenchao0615/ai-media-company/releases/tag/v2.0.0) · [中文使用说明](README.md) · [Agent Skill](SKILL.md)
 
 A local Chinese-language editorial studio and agent skill for three channels covering entertainment, basketball and technology. An editor checks sources and approves each original production. The program renders a vertical MP4, cover, subtitles and three platform-specific rehearsal records.
 

@@ -13,7 +13,8 @@ import operations as ops, agents as a, ledger as db, studio, writer, feeds, publ
 
 class Suite(unittest.TestCase):
     def setUp(self):
-        self.d = Path(self.enterContext(tempfile.TemporaryDirectory())) / "runtime"
+        temp = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.d = temp / "runtime"
         for module in (db, feeds, publish, sync_metrics):
             self.enterContext(patch.object(module, "DATA", self.d))
         self.enterContext(

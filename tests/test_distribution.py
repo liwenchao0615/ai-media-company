@@ -43,7 +43,7 @@ assert setup_model.root == ledger.BASE/'models'
     def test_install_fresh_reject_overwrite(self):
         with (
             TemporaryDirectory() as td,
-            patch.object(Path, "home", return_value=Path(td)),
+            patch.object(Path, "home", return_value=Path(td).resolve()),
             redirect_stdout(StringIO()),
         ):
             target = release.install(release.collect())

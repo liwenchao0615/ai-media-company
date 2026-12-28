@@ -20,7 +20,9 @@ class PlatformCase(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="studio-test-")
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name) / "data"
+        # Windows runner TEMP can contain an 8.3 alias. Mirror production's
+        # resolved base path before testing the file containment guards.
+        self.root = Path(tmp.name).resolve() / "data"
         for module in (feeds, publish, sync):
             self.enterContext(patch.object(module, "DATA", self.root))
         self.enterContext(patch.dict(os.environ, {}, clear=True))

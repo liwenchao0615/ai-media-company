@@ -19,7 +19,7 @@ class ProviderTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="studio-cloud-mock-")
         self.addCleanup(scratch.cleanup)
-        self.enterContext(patch.object(db, "DATA", Path(scratch.name)))
+        self.enterContext(patch.object(db, "DATA", Path(scratch.name).resolve()))
         self.enterContext(
             patch.dict(
                 os.environ,

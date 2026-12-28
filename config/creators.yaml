@@ -1,0 +1,121 @@
+# 三位创作者。每位都有自己的观众、口吻、来源、选题规则、时区、档期、预算和发布目标，数据互不混用。
+# 复制一段、改掉 id，就能增加新的创作者。
+#
+# sources 的 scope 说明数据代表什么，看板会原样显示：
+#   trend     大盘热点（热搜、热门榜）      channel   几个频道的样本，不代表整个平台
+#   news      媒体报道                     community 社区讨论
+#   account   你自己授权账号的数据          manual    你手动加的链接
+# kind: google_trends | hackernews | rss | youtube_rss | youtube_chart | x_search | tiktok_oembed
+# needs 里的凭证没配好时，这个来源会跳过并写明原因，不会让流程报错。
+
+defaults:
+  weights: {recency: 0.30, popularity: 0.30, growth: 0.25, outlets: 0.15}   # 选题总分的权重
+  max_age_hours: 96
+  number_names: [49人, 49ers, 76人, 76ers, F1, 5G, 4K, "007"]   # 名字里带的数字，核对时不当成数据
+  block: [dies, died, dead, death, killed, killing, murder, shooting, shot, suicide, rape, sexual, sexually, abuse, assault, terror, obituary, massacre,
+          hostage, nude, porn, stabbing, cancer, funeral, genocide, overdose, promo code, bonus bet, bonus bets, sportsbook, kalshi, polymarket,
+          parlay, 死亡, 去世, 自杀, 强奸, 凶杀, 赌]
+  caution: [trump, biden, election, israel, gaza, ukraine, russia, war, lawsuit, sued, arrested, charged, divorce, affair, rumor, rumour, leaked, betting,
+            odds, gambling, casino, crypto, injury, injured, injuries, torn, achilles, acl, concussion, surgery, hospital, fracture, fractured, police, dispersal, crash, stock, stocks, shares, crown, pregnant, allegation, alleged, 绯闻, 离婚, 爆料, 出轨]
+  low_value: [fantasy, start or sit, rankings, scoreboard, how to watch, live stream, livestream, ask hn, show hn, deals, deal, preview, quiz, tv channel,
+              starting lineup, lineups, predictions, picks, giveaway, unboxing, coupon, sale]
+  evidence_block: [suicide, suicidal, "wished i'd died", life-threatening, near-fatal, rehab, cancer, tumour, tumor, dementia, miscarriage, divorce, assault,
+                   abuse, funeral, "passed away"]
+
+creators:
+  - id: technology
+    name: 算点科技
+    role: 科技
+    tagline: 算清楚，再下判断
+    voice: 58                    # Kokoro 音色编号：3-57 女声，58-102 男声
+    pace: 4.7                    # 每秒多少个字，三位各自固定，听感均匀
+    theme: circuit
+    color: "#338ced"
+    persona: 用对照、数字和能复现的算式解释技术，区分参数、实测和假设。冷静，爱算账，不站队。
+    audience: 创作者和数码爱好者，不一定会写代码
+    rules: 只讲一个技术变化和它对普通人的影响。最好能算一笔账。不堆参数，不做没有依据的预测。
+    signature: 参数会变，算法不变。
+    timezone: Asia/Shanghai
+    schedule: ["08:30"]
+    budget: {daily: 5.00}        # 单位是 company.yaml 里的 report 货币
+    targets:
+      - {platform: youtube, account: tech-main}
+      - {platform: x, account: tech-main}
+      - {platform: tiktok, account: tech-main}
+    keywords: [ai, chip, gpu, cpu, phone, iphone, android, laptop, battery, robot, robotics, software, linux, open source, open-source, model, data center, datacenter,
+               satellite, quantum, driver, arm, camera, screen, network, storage, memory, energy, solar, space, browser, security, 芯片, 手机, 电池, 机器人]
+    sources:
+      - {id: yt_ltt, kind: youtube_rss, scope: channel, label: YouTube · Linus Tech Tips, channel: UCXuqSBlHAE6Xw-yeJA0Tunw}
+      - {id: yt_mkbhd, kind: youtube_rss, scope: channel, label: YouTube · Marques Brownlee, channel: UCBJycsmduvYEL83R_U4JriQ}
+      - {id: hn, kind: hackernews, scope: community, label: Hacker News 首页}
+      - {id: bbc_tech, kind: rss, scope: news, label: BBC 科技, url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
+      - {id: verge, kind: rss, scope: news, label: The Verge, url: "https://www.theverge.com/rss/index.xml"}
+      - {id: ars, kind: rss, scope: news, label: Ars Technica, url: "https://feeds.arstechnica.com/arstechnica/index"}
+      - {id: yt_chart_tech, kind: youtube_chart, scope: trend, label: YouTube 热门榜 · 科技（美国）, region: US, category: 28, needs: YOUTUBE_API_KEY}
+      - {id: x_tech, kind: x_search, scope: trend, label: X 搜索 · 科技, enabled: false, needs: X_BEARER_TOKEN, query: "(AI OR robotics) -is:retweet", max_results: 10}
+
+  - id: sports
+    name: 最后一攻
+    role: 体育
+    tagline: 从一次攻防看懂比赛
+    voice: 77
+    pace: 5.0
+    theme: stadium
+    color: "#e76624"
+    persona: 从一次攻防切入，解释一个判断。像坐在旁边看球的朋友，节奏快，但比分和人名都查官方记录。
+    audience: 想看懂战术的球迷
+    rules: 从一个回合、一个数字或一个决定切入，讲清楚为什么。不预测输赢，不聊赔率，不聊伤病隐私，不用转播画面。
+    signature: 看懂一攻，看懂一场。
+    timezone: Asia/Shanghai
+    schedule: ["12:30"]
+    budget: {daily: 5.00}
+    targets:
+      - {platform: youtube, account: sports-main}
+      - {platform: tiktok, account: sports-main}
+      - {platform: x, account: sports-main}
+    keywords: [nba, nfl, basketball, football, soccer, playoff, playoffs, coach, quarterback, defense, defence, offense, shot, three-pointer, points, assist, rebound, win, beat,
+               record, season, league, match, game, overtime, touchdown, goal, premier league, 篮球, 足球, 战术]
+    sources:
+      - {id: yt_nba, kind: youtube_rss, scope: channel, label: YouTube · NBA, channel: UCWJ2lWNubArHWmf3FIHbfcQ}
+      - {id: yt_espn, kind: youtube_rss, scope: channel, label: YouTube · ESPN, channel: UCiWLfSweyRNmLpgEHekhoAg}
+      - {id: espn_nba, kind: rss, scope: news, label: ESPN NBA, url: "https://www.espn.com/espn/rss/nba/news"}
+      - {id: espn_nfl, kind: rss, scope: news, label: ESPN NFL, url: "https://www.espn.com/espn/rss/nfl/news"}
+      - {id: bbc_sport, kind: rss, scope: news, label: BBC 体育, url: "https://feeds.bbci.co.uk/sport/rss.xml"}
+      - {id: yt_chart_sports, kind: youtube_chart, scope: trend, label: YouTube 热门榜 · 体育（美国）, region: US, category: 17, needs: YOUTUBE_API_KEY}
+      - {id: x_sports, kind: x_search, scope: trend, label: X 搜索 · 体育, enabled: false, needs: X_BEARER_TOKEN, query: "(NBA OR basketball) -is:retweet", max_results: 10}
+
+  - id: entertainment
+    name: 镜头之外
+    role: 娱乐
+    tagline: 用一个细节看懂作品
+    voice: 8
+    pace: 4.8
+    theme: cinema
+    color: "#00a888"
+    persona: 用一个细节拆解镜头和故事。先查原始资料，再谈个人解读。温和，有画面感。
+    audience: 电影与剧集爱好者
+    rules: 从一个细节、一个反差或一个制作决定切入，讲作品和行业。不传绯闻，不聊隐私，不剧透结局，不用剧照和预告片画面。
+    signature: 镜头之外，还有故事。
+    timezone: Asia/Shanghai
+    schedule: ["19:30"]
+    budget: {daily: 5.00}
+    targets:
+      - {platform: youtube, account: film-main}
+      - {platform: tiktok, account: film-main}
+      - {platform: x, account: film-main}
+    keywords: [film, movie, series, netflix, disney, marvel, pixar, album, song, trailer, box office, oscar, oscars, grammy, emmy, show, season, director, sequel, streaming,
+               musical, cinema, comedy, drama, hbo, animation, animated, soundtrack, visual effects, vfx, 电影, 剧集, 导演]
+    sources:
+      - {id: yt_netflix, kind: youtube_rss, scope: channel, label: YouTube · Netflix, channel: UCWOA1ZGywLbqmigxE4Qlvuw}
+      - {id: yt_disneyuk, kind: youtube_rss, scope: channel, label: YouTube · Disney UK, channel: UCQphRgAhj5UxktrQNP3WF5g}
+      - {id: bbc_ent, kind: rss, scope: news, label: BBC 娱乐, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
+      - {id: variety, kind: rss, scope: news, label: Variety, url: "https://variety.com/feed/"}
+      - {id: guardian_film, kind: rss, scope: news, label: 卫报电影, url: "https://www.theguardian.com/film/rss"}
+      - {id: yt_chart_ent, kind: youtube_chart, scope: trend, label: YouTube 热门榜 · 娱乐（美国）, region: US, category: 24, needs: YOUTUBE_API_KEY}
+      - {id: x_ent, kind: x_search, scope: trend, label: X 搜索 · 娱乐, enabled: false, needs: X_BEARER_TOKEN, query: "(movie OR trailer) -is:retweet", max_results: 10}
+
+# 三位共用的大盘来源。每条会先按关键词归到对应的创作者，归不到的不收。
+shared_sources:
+  - {id: gtrends_us, kind: google_trends, scope: trend, label: Google 热搜（美国）, geo: US}
+  - {id: gtrends_gb, kind: google_trends, scope: trend, label: Google 热搜（英国）, geo: GB}
+  - {id: tiktok_watch, kind: tiktok_oembed, scope: manual, label: TikTok 关注清单}

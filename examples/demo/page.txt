@@ -1,0 +1,10 @@
+Power bank capacity is printed in milliampere-hours, or mAh, at the voltage of the cells inside, usually 3.7 volts.
+A power bank labelled 20,000 mAh with 3.7 volt cells therefore stores 74 watt-hours of energy.
+Phone batteries are rated the same way, but at a slightly higher voltage, for example 3.87 volts.
+A 5,000 mAh phone battery at 3.87 volts stores 19.35 watt-hours.
+A power bank has to raise its cell voltage to at least 5 volts before the energy can travel through a USB cable.
+That conversion, and the charging circuit inside the phone, turn part of the energy into heat.
+Dividing 20,000 by 5,000 gives four full charges, but this compares charge at two different voltages.
+Watt-hours are the fair unit for comparing batteries, because they already include voltage.
+Watt-hours equal milliampere-hours multiplied by volts and divided by 1,000.
+Losses vary with the cable, the charging speed and the temperature, so the real number of charges differs from one set-up to another.

@@ -1,0 +1,5 @@
+name: 分析员
+kind: code
+duty: 去重，把“新不新”“火不火”“涨得快不快”分开排名，再写清排名理由
+tools: [write_topics]
+handoff: 每条选题都有三个分项排名、总分和一句理由

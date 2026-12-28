@@ -1,0 +1,38 @@
+{
+  "about": "随包提供的教学示例，文字为原创。只用来检查安装，不是新闻，也不会进入你的正式数据。",
+  "creator": "technology",
+  "topic": {"title": "Why a 20,000 mAh power bank cannot charge a 5,000 mAh phone four times", "url": "https://example.com/power-bank", "source": "示例资料（随安装包提供）"},
+  "answers": {
+    "editor": {"pick": 0, "angle": "两万毫安时充五千毫安时，为什么不是四次？用电压和损耗两步算清楚。", "why": "每个人都有充电宝，一道除法就能讲明白", "risk": "损耗因设备而异，要说明是假设"},
+    "researcher": {"enough": true, "reason": "", "conflict": "", "claims": [
+      {"fact": "充电宝按电芯电压标容量，通常是 3.7 伏", "refs": ["1.1"]},
+      {"fact": "20000 毫安时、3.7 伏的充电宝存 74 瓦时", "refs": ["1.2"]},
+      {"fact": "手机电池的电压略高，例如 3.87 伏", "refs": ["1.3"]},
+      {"fact": "5000 毫安时、3.87 伏的手机电池存 19.35 瓦时", "refs": ["1.4"]},
+      {"fact": "升压和充电电路会把一部分能量变成热", "refs": ["1.5", "1.6"]},
+      {"fact": "20000 除以 5000 等于 4，但两边电压不同", "refs": ["1.7"]},
+      {"fact": "瓦时已经包含电压，适合用来比较电池", "refs": ["1.8", "1.9"]}]},
+    "writer": {
+      "title": "2 万毫安时充电宝，为什么充不满四次？", "cover": "充不满四次",
+      "youtube_description": "两万毫安时的充电宝，给五千毫安时的手机充电，直接相除是四次，实际却做不到。这条视频用两步讲清楚：先把毫安时换成瓦时，再扣掉充电时变成热的那部分。看完你就知道，买充电宝该看包装上的哪个数。",
+      "x_text": "比较电池别只看毫安时。电压不一样，毫安时就不能直接相除，瓦时才是公平的单位。",
+      "tiktok_caption": "你的充电宝，真能把手机充满四次吗？翻到背面看看那行小字。",
+      "hashtags": ["充电宝", "手机", "数码科普", "算点科技"],
+      "scenes": [
+        {"narration": "2 万毫安时的充电宝，给 5000 毫安时的手机充电，能充满四次吗？做不到。", "headline": "能充满四次吗", "claims": [2, 4], "opinion": false, "icon": "bolt", "visual": {"type": "hook", "value": "", "label": "", "items": []}, "image": {"query": "", "must": ""}},
+        {"narration": "很多人直接相除，2 万除以 5000，等于 4。这一步，单位就错了。", "headline": "单位就错了", "claims": [6], "opinion": false, "icon": "question", "visual": {"type": "calc", "value": "", "label": "", "items": [{"label": "充电宝", "value": "20000 毫安时"}, {"label": "手机", "value": "5000 毫安时"}, {"label": "直接相除", "value": "4 次"}]}, "image": {"query": "", "must": ""}},
+        {"narration": "充电宝的容量，通常按 3.7 伏来标。手机电池的电压更高，比如 3.87 伏。", "headline": "电压不一样", "claims": [1, 3], "opinion": false, "icon": "bolt", "visual": {"type": "compare", "value": "", "label": "电芯电压", "items": [{"label": "充电宝", "value": "3.7 伏"}, {"label": "手机", "value": "3.87 伏"}]}, "image": {"query": "", "must": ""}},
+        {"narration": "换成瓦时再看：充电宝存了 74 瓦时，手机要 19.35 瓦时。", "headline": "换成瓦时", "claims": [2, 4], "opinion": false, "icon": "chart", "visual": {"type": "bars", "value": "", "label": "瓦时", "items": [{"label": "充电宝", "value": "74"}, {"label": "手机", "value": "19.35"}]}, "image": {"query": "", "must": ""}},
+        {"narration": "升压和充电都会发热。假设有 85% 的电真正进了手机，算下来，大约是 3.25 次。", "headline": "大约 3.25 次", "claims": [2, 4, 5], "opinion": false, "icon": "bolt", "visual": {"type": "stat", "value": "3.25 次", "label": "假设 85% 的电进了手机", "items": []}, "image": {"query": "", "must": ""}},
+        {"narration": "打个比方，毫安时像水杯的个数，瓦时才是水有多少。杯子大小不一样，数杯子没有意义。", "headline": "数杯子没有意义", "claims": [], "opinion": true, "icon": "star", "visual": {"type": "point", "value": "", "label": "比较电池，看瓦时", "items": []}, "image": {"query": "", "must": ""}},
+        {"narration": "翻到充电宝背面，找到那行小字。你的那个，写的是多少瓦时？", "headline": "你的是多少瓦时", "claims": [], "opinion": true, "icon": "question", "visual": {"type": "outro", "value": "", "label": "看看背面那行小字", "items": []}, "image": {"query": "", "must": ""}}],
+      "derivations": [
+        {"result": "4", "formula": "20000/5000", "claims": [6], "assumption": ""},
+        {"result": "74", "formula": "20000*3.7/1000", "claims": [2], "assumption": ""},
+        {"result": "19.35", "formula": "5000*3.87/1000", "claims": [4], "assumption": ""},
+        {"result": "3.25", "formula": "74*85/100/19.35", "claims": [2, 4], "assumption": "假设 85% 的电真正进了手机"}]},
+    "reviewer": {"verdict": "pass", "summary": "每个数字都能对到原句或算式，85% 已经说明是假设。", "support": [
+      {"scene": 1, "supported": true, "why": "两个容量都在原句里"}, {"scene": 2, "supported": true, "why": "原句给出了同样的除法"}, {"scene": 3, "supported": true, "why": "两个电压和原句一致"},
+      {"scene": 4, "supported": true, "why": "74 和 19.35 都在原句里"}, {"scene": 5, "supported": true, "why": "发热有出处，85% 说了是假设"}, {"scene": 6, "supported": true, "why": "比喻，没有新增事实"}, {"scene": 7, "supported": true, "why": "结尾提问"}], "issues": []}
+  }
+}

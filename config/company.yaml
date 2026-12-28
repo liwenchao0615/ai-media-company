@@ -1,0 +1,50 @@
+# 公司级设置。改完后重启看板生效；预算、汇率和审批方式也可以直接在看板的“设置”里改。
+company:
+  name: 一人片场
+  tagline: 三位创作者，十个岗位，一个人掌舵
+
+timezone: local                  # 公司记账用的时区，“今日预算”按它换日。local 表示跟随电脑，也可以写 Asia/Shanghai
+
+currency:
+  report: CNY                    # 报表货币。账本同时保留每笔的原始货币
+  rates:                         # 1 单位外币 = 多少报表货币。python mc.py fx-update 会从欧洲央行取最新参考价
+    USD: {rate: 6.6831, as_of: "2026-12-28", source: 欧洲央行参考汇率换算}
+    EUR: {rate: 7.1355, as_of: "2026-12-28", source: 欧洲央行参考汇率}
+
+budget:                          # 报表货币。任何付费调用前先预留，超了就暂停
+  daily: 10.00
+  monthly: 200.00
+  per_video: 3.00
+
+approval:
+  script: auto                   # auto = 审核全过就继续，有疑问才找你；human = 每稿都等你看
+  final: human                   # 成片一定等你看过，才进入排练或分发
+
+run:
+  auto: false                    # 看板开着时，是否按档期自动开工。也能在看板里切换
+  lead_hours: 3                  # 提前多久开始制作
+  grace_hours: 6                 # 电脑关机错过档期后，多久以内还补做
+  max_rewrites: 2                # 审核退回几次后转给你处理
+  max_topics: 3                  # 资料不足时最多换几次题
+  max_per_creator_per_day: 1
+
+compute:                         # 只用来估算电费，请按你的电脑和电价修改
+  watts: 90
+  price_per_kwh: 0.56
+  currency: CNY
+
+# 固定支出按月填写，系统会摊到每天。没填就不计入，看板会提醒。
+# 例：- {name: Claude 订阅, monthly: 20, currency: USD}
+subscriptions: []
+
+# 估算收入用的单价：每千次合格播放多少钱。这是假设，不是承诺，官方也没有公布固定单价。
+# 全部留 0 表示“不估算”。拿到自己后台的结算数据后再改。
+rate_per_1000:
+  youtube: {rate: 0, currency: USD}
+  tiktok: {rate: 0, currency: USD}
+  x: {rate: 0, currency: USD}
+
+growth:                          # 样本不够就不下结论
+  windows_hours: [24, 72, 168]
+  min_videos: 5                  # 每组至少几条
+  min_views: 1000                # 每组至少多少播放

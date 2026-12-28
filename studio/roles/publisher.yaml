@@ -1,0 +1,5 @@
+name: 发布员
+kind: code
+duty: 排期、排练和上传，保存每一步回执，先对账再重试
+tools: [rehearse, upload, paid_api]
+handoff: 每个平台都有明确状态和回执；结果不明的不会重复上传

@@ -1,0 +1,5 @@
+name: 制片
+kind: code
+duty: 找有授权的图片，合成配音、字幕、画面和封面，再检查成片
+tools: [fetch_web, fetch_assets, render]
+handoff: 成片能完整播放，时长、字幕、响度合格，每个素材都有授权记录

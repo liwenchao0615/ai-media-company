@@ -1,0 +1,5 @@
+name: 采集员
+kind: code
+duty: 从公开来源收热点，记下范围、时间和链接
+tools: [fetch_web, paid_api]
+handoff: 每条选题都有标题、链接、来源范围和采集时间

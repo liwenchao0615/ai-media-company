@@ -1,0 +1,5 @@
+name: 财务
+kind: code
+duty: 预留预算、记账，算利润和回本播放量
+tools: [ledger, read_metrics]
+handoff: 每笔花费只记一次；没到账的收入显示“待结算”

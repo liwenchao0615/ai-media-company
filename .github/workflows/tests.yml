@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Fast checks on every system. No voice model, no accounts, no network inside the tests.
+  quick:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install without the voice model
+        run: python install.py --no-voice
+        continue-on-error: true   # doctor reports a missing voice on Linux and macOS; the tests below decide
+      - run: python mc.py test --fast
+      - run: python build_zip.py
+
+  # One real video, from an empty folder, installed from the ZIP exactly as a user would.
+  real-video:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: models/download   # "models" is never packed into the ZIP
+          key: kokoro-int8-multi-lang-v1_1
+      - name: Build and unpack the package
+        shell: bash
+        run: |
+          python build_zip.py
+          mkdir fresh && cd fresh && python -m zipfile -e ../dist/*.zip .
+      - name: Get the voice model
+        shell: bash
+        run: |
+          mkdir -p models/download
+          [ -f models/download/kokoro.tar.bz2 ] || curl -fsSL -o models/download/kokoro.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_1.tar.bz2
+      - name: Install, make the demo video, run every test
+        shell: bash
+        run: |
+          cd fresh/ai-media-studio
+          python install.py --model-file ../../models/download/kokoro.tar.bz2
+          python mc.py demo
+          python mc.py test

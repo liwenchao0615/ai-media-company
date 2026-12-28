@@ -1,0 +1,33 @@
+# 三档模型：便宜的做筛选，好的只用来写稿，审核单独一档。
+# provider: auto 的判断顺序：有 ANTHROPIC_API_KEY 用 Claude API；有 LLM_BASE_URL 用兼容接口；都没有就用 host。
+#   host = 正在运行这个 Skill 的 AI 助手来答，不按次收费     local = 本机 GGUF 文件，要另装 llama-cpp-python（见 docs/models.md）
+# 可以混用，例如 filter 用 local、write 用 anthropic。看板的“设置”里也能改。
+tiers:
+  filter: {provider: auto, about: 选题和整理事实}
+  write: {provider: auto, about: 写稿和改稿}
+  review: {provider: auto, about: 独立审核}
+
+routing:
+  anthropic:
+    filter: {model: claude-haiku-5-5, effort: medium, expected_output: 2500}
+    write: {model: claude-opus-5-6, effort: medium, expected_output: 5000}
+    review: {model: claude-opus-5-6, effort: medium, expected_output: 3000}
+  host:                      # 只用来折算“同样的 token 走 API 要多少钱”，不会真的扣费
+    filter: {model: claude-haiku-5-5}
+    write: {model: claude-opus-5-6}
+    review: {model: claude-opus-5-6}
+  openai_compat:             # 模型名由 .env 里的 LLM_MODEL 决定
+    filter: {model: local, expected_output: 1500}
+    write: {model: local, expected_output: 4000}
+    review: {model: local, expected_output: 2000}
+  local:
+    filter: {expected_output: 1200}
+    write: {expected_output: 3500}
+    review: {expected_output: 1500}
+
+# 美元 / 百万 token。Claude 价格核对于 2026-12，来源 https://platform.claude.com/docs/en/about-claude/pricing
+prices:
+  claude-opus-5-6: {input: 4.00, output: 20.00, cached: 0.20}
+  claude-sonnet-5-6: {input: 2.00, output: 10.00, cached: 0.10}
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cached: 0.01}
+  local: {input: 0, output: 0, cached: 0}

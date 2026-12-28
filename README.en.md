@@ -1,32 +1,57 @@
-# AI Media Company
+# AI Media Studio: quick start
 
-[Download v2.0.0 ZIP for Windows](https://github.com/liwenchao0615/ai-media-company/releases/download/v2.0.0/ai-media-company-2.0.0.zip) · [Release notes and SHA-256](https://github.com/liwenchao0615/ai-media-company/releases/tag/v2.0.0) · [中文使用说明](README.md) · [Agent Skill](SKILL.md)
+A media company one person can run. You set the direction and the budget and watch each cut. Ten roles do the rest: finding topics, checking facts, writing, reviewing, voicing, rendering, rehearsing distribution, bookkeeping and suggesting what to change. The dashboard and the videos are in Chinese.
 
-A local Chinese-language editorial studio and agent skill for three channels covering entertainment, basketball and technology. An editor checks sources and approves each original production. The program renders a vertical MP4, cover, subtitles and three platform-specific rehearsal records.
+**Status.** Local production and offline rehearsals are tested. Uploads to real platforms and real revenue are **not verified**. See the table in [docs/verification.md](docs/verification.md).
 
-![Silent, accelerated preview of the three locally rendered videos](docs/images/showcase.gif)
+## Install
 
-The three bundled storyboards produced 22.8, 24.0 and 22.8 seconds of video in a clean Windows workspace. All three MP4s passed full decoding and audio checks. Find `video.mp4`, `cover.jpg`, `captions.srt` and `posts.json` in `data/<work-id>/`. Each video has local previews for YouTube, TikTok and X. No social accounts or paid models are needed for this run.
+You need 64-bit Python 3.12 or newer and about 600 MB. FFmpeg, a GPU and accounts are not needed. Download and unzip `ai-media-studio-3.0.0.zip` from the [release page](https://github.com/liwenchao0615/ai-media-company/releases/latest), or clone the repository:
 
-## Windows quick start
-
-Use 64-bit Windows with 64-bit CPython 3.12, a Simplified Chinese desktop SAPI voice, a Chinese font such as Microsoft YaHei and Segoe UI. The first install needs internet access. Unzip the entire folder into a short, writable local path.
-
-- For Codex, run `Install-Skill.cmd`. This copies only the distribution files to `%USERPROFILE%\.agents\skills\ai-media-company`, installs there and opens the dashboard. Existing installations are preserved. Start a fresh Codex session and ask “Use $ai-media-company to create a local technology sample. Do not upload.”
-- For the dashboard alone, run `Install.cmd` in the extracted folder. Use `Start.cmd` from the selected installation for future sessions. Keep the console open. Stop with Ctrl+C.
-- At [the local dashboard](http://127.0.0.1:8797/), choose `一键试跑示例` to make a sample. Open `作品库` for playback and `发布中心` for previews. Sample scripts are bundled. No model or platform credentials are needed for a sample.
-
-Alternatively, use PowerShell from the project directory.
-
-```powershell
-python bootstrap.py
-$p = '.\.venv\Scripts\python.exe'
-& $p selftest.py --render
-& $p cli.py demo --category 科技
-& $p cli.py list
-& $p studio.py --open
+```
+git clone https://github.com/liwenchao0615/ai-media-company.git ai-media-studio
+cd ai-media-studio
+python install.py
+python mc.py demo
 ```
 
-For original content, enter a storyboard or install the optional local Qwen model with `Install-Model.cmd` (about 1.12 GB of weights). Review the evidence, rights and each scene before approval. The model can make factual mistakes. To back up, stop the app and copy the complete `data/` directory. Keep credentials outside the project.
+`demo` takes about a minute. It makes one 50-second vertical video from a bundled script, starting from an empty folder, and rehearses three platforms on this computer. It uses no model, account or network. To see it in the dashboard, run `python mc.py serve --demo --open`.
 
-The default workflow never uploads. Connected X, TikTok, paid models, live publishing and earnings require separate verification. The Windows renderer depends on SAPI. Other systems have not been tested. See the [Chinese manual](README.md), [source notes](THIRD_PARTY_NOTICES.md), [license](LICENSE) and [platform guide](docs/PLATFORMS.md).
+To use it as a Claude Code skill from anywhere, run `python install.py --as-skill`.
+
+## Make your own video
+
+```
+python mc.py serve --open
+python mc.py collect
+python mc.py start technology
+python mc.py run
+```
+
+Who writes the script:
+
+- **Your AI assistant (default).** Open this folder in Claude Code and ask it to finish the pending writing tasks. It uses `mc.py tasks` and `mc.py answer`.
+- **Claude API.** Put `ANTHROPIC_API_KEY` in `.env`. Every call reserves budget first and stops at your limit.
+- **A local or OpenAI-compatible model.** Set `LLM_BASE_URL` and `LLM_MODEL`.
+
+Nothing is rendered until every number traces to a source sentence or a formula. Nothing is distributed until you approve the finished cut.
+
+## Publishing
+
+The default is a rehearsal against a stand-in server on 127.0.0.1. A real upload needs all three of these: `PUBLISH_MODE=live` in `.env`, an account you connected yourself, and your approval of that video for that platform and visibility. Setup steps are in [docs/accounts.md](docs/accounts.md) (Chinese).
+
+## Tests
+
+```
+python mc.py test
+```
+
+Developed and tested on Windows 11 with Python 3.12. The CI file covers Windows, Linux and macOS, but it has not run yet, so Linux and macOS are unverified.
+
+## Version 2.0.0
+
+3.0.0 is a rewrite. Data from 2.0.0 cannot be imported. That version stays available at [v2.0.0](https://github.com/liwenchao0615/ai-media-company/releases/tag/v2.0.0).
+
+## License
+
+MIT. Dependencies, the voice model and the font have their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
